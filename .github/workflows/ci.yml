@@ -18,7 +18,7 @@ jobs:
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v5
-      - run: sudo apt-get update && sudo apt-get install -y libgtest-dev
+      - run: sudo apt-get update && sudo apt-get install -y libgtest-dev libboost-json-dev libssl-dev
       - run: cmake -S . -B build ${{ matrix.flags }}
       - run: cmake --build build -j
       - run: ctest --test-dir build --output-on-failure
